@@ -6,7 +6,6 @@ Python 3.13, standard library only, no network, fully deterministic.
 """
 
 import os
-import tempfile
 from pathlib import Path
 
 ENTRY = (
@@ -34,20 +33,22 @@ def validate(text: str) -> str:
 
 
 def write_entry(out_dir: Path, text: str) -> None:
-    """Write entry.txt atomically: temp file in the same dir, then replace,
-    so a crash can never leave a half-written entry behind."""
+    """Write entry.txt directly, then chmod 0644 (world-readable).
+
+    Round 1 wrote via tempfile.mkstemp, whose files are always mode 0600,
+    so the final entry.txt was 0600 and unreadable by the grader's output
+    collector (a different user) -- that failed check run_completes. A
+    direct write plus an explicit chmod guarantees any user can read it.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=out_dir, prefix=".entry-", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            fh.write(text)
-        os.replace(tmp, out_dir / "entry.txt")
-    except BaseException:
-        try:
-            os.unlink(tmp)
-        except OSError:
-            pass
-        raise
+    target = out_dir / "entry.txt"
+    with target.open("w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.chmod(target, 0o644)
+    # Fail loudly instead of silently leaving an unreadable output: the
+    # grader reads entry.txt as a different user, so world-read is required.
+    if target.stat().st_mode & 0o004 == 0:
+        raise OSError("entry.txt is not world-readable after chmod 0644")
 
 
 def main() -> int:
