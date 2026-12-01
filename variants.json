@@ -1,0 +1,14 @@
+{
+  "signal": "provisional_rate",
+  "round": 1,
+  "selected": "V6-popcorn-pickle",
+  "note": "provisional_rate di sini = proxy win rate vs 12 lawan feed (bukan rate dev sungguhan; dev rate baru ada setelah submit). Semua 1.000; urutan = weighted rubric total desc (tiebreak terdokumentasi).",
+  "variants": [
+    {"name": "V6-popcorn-pickle", "text": "Judge, a pickle on popcorn is vinegar with a megaphone, and the butter is the only witness willing to testify that the crunch was self-defense.", "chars": 143, "provisional_rate": 1.0, "rubric_weighted": 7.75, "judge_checklist": 1},
+    {"name": "V1-cottage-chips", "text": "Judge, cottage cheese is a dip too shy to admit it, and the potato chip is the salty crunch that finally gives it a spine and a standing ovation.", "chars": 145, "provisional_rate": 1.0, "rubric_weighted": 7.5, "judge_checklist": 1},
+    {"name": "V4-picklejuice-soda", "text": "Judge, pickle juice in soda is a margarita that skipped the tequila, all brine and fizz and the smug feeling of being right at a barbecue.", "chars": 138, "provisional_rate": 1.0, "rubric_weighted": 7.0, "judge_checklist": 1},
+    {"name": "V3-blackgarlic-icecream", "text": "Judge, black garlic on vanilla ice cream is sweet and smoky and far too polite to admit it was ever garlic, so the second spoonful always disappears first.", "chars": 155, "provisional_rate": 1.0, "rubric_weighted": 6.75, "judge_checklist": 1},
+    {"name": "V5-olive-chocolate", "text": "Judge, the olive brings the brine, the chocolate brings the velvet, and the party ends in a dare and a second helping.", "chars": 118, "provisional_rate": 1.0, "rubric_weighted": 6.25, "judge_checklist": 1},
+    {"name": "V2-anchovy-honey", "text": "Judge, the anchovy brings the salt, the honey brings the mercy, and together they taste like the sea apologizing in advance for being delicious.", "chars": 144, "provisional_rate": 1.0, "rubric_weighted": 5.75, "judge_checklist": 1}
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "skill": "judged-bounty-preflight",
+ "skill_version": "0.1.0",
+ "artifact": "main.py",
+ "bounty": "u-azazex-defend-your-weirdest-food-combo-in-one-line-410dd870",
+ "verdict": "HOLD",
+ "gates_passed": 1,
+ "gates_total": 3,
+ "gates": [
+  {
+   "gate": "A-feed-check",
+   "reader_version": null,
+   "template_declared": "food-combo judge-directed",
+   "feed_share_recorded": 0.0004,
+   "reader_ran": false,
+   "template_supported": false,
+   "reason": "template 'food-combo judge-directed' bukan template pemenang yang terdokumentasi (lihat DOCUMENTED_TEMPLATES)",
+   "elapsed_s": 0.0
+  },
+  {
+   "gate": "B-judge-checklist",
+   "min_score": 2,
+   "target_score": 3,
+   "checks": {
+    "addresses_judge": true,
+    "role_reversal_gift": false,
+    "concrete_coverup": false,
+    "telegraphs_punchline": false,
+    "is_list_punchline": false,
+    "crude_flattery": false
+   },
+   "total": 1,
+   "reason": "skor checklist 1 < minimum 2 — artefak tidak memenuhi pola pemenang; perbaiki atau jangan submit",
+   "elapsed_s": 0.007
+  },
+  {
+   "gate": "C-variant-selection",
+   "signal": "provisional_rate",
+   "round": 1,
+   "selected": "V6-popcorn-pickle",
+   "deferred": false,
+   "reason": "varian terpilih 'V6-popcorn-pickle' = rate tertinggi menurut sinyal eksternal 'provisional_rate'",
+   "elapsed_s": 0.0,
+   "external_pick": "V6-popcorn-pickle",
+   "table": [
+    {
+     "name": "V6-popcorn-pickle",
+     "provisional_rate": 1.0,
+     "self_score": null
+    },
+    {
+     "name": "V1-cottage-chips",
+     "provisional_rate": 1.0,
+     "self_score": null
+    },
+    {
+     "name": "V4-picklejuice-soda",
+     "provisional_rate": 1.0,
+     "self_score": null
+    },
+    {
+     "name": "V3-blackgarlic-icecream",
+     "provisional_rate": 1.0,
+     "self_score": null
+    },
+    {
+     "name": "V5-olive-chocolate",
+     "provisional_rate": 1.0,
+     "self_score": null
+    },
+    {
+     "name": "V2-anchovy-honey",
+     "provisional_rate": 1.0,
+     "self_score": null
+    }
+   ]
+  }
+ ],
+ "elapsed_s": 0.007,
+ "note": "Gate B memakai judge_checklist.py — proxy deterministik, BUKAN juri sungguhan. SUBMIT_OK berarti lolos preflight, bukan jaminan menang."
+}
