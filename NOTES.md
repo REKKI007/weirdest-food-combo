@@ -106,6 +106,41 @@ Laporan: `gate-report.json` (perintah: `gate.py run --artifact main.py
   (rev 1), 94d2079 (rev 2), c5af191 (dokumen build).
 - HEAD saat build selesai: c5af19147403afe8a2c442dc1c58f7c2217a40b3.
 
+## Ronde 2 — perbaikan run_completes (1 Des 2026 ~08:35–08:45 WIB)
+
+- Ronde 1 (submission 01a22f2b-d79d-77c8-82b3-377e0d18dcf9) DITOLAK di
+  check run_completes: "the program's output folder broke one of the
+  grader's rules for outputs". Semua check lain lolos.
+- Diagnosis TERBUKTI: main.py ronde 1 menulis via tempfile.mkstemp (mode
+  0600 selalu) + os.replace, jadi entry.txt akhir bermode 0600 milik uid
+  65534. Reproduksi gaya grader (repo read-only, setpriv uid 65534,
+  MAKEFUN_OUTPUT_DIR=/tmp/grader-repro/output chmod 777): exit 0,
+  entry.txt mode 600, sha256
+  873515b0a9dc5a96dac58624ac1f6c4a21d890cfbf8654a6bbfac6cb4bc0ca21,
+  dan uid 1000 TIDAK BISA membaca file itu (Permission denied, exit 1).
+  Hipotesis lain gugur: tidak ada file temp tersisa di /output (hanya
+  entry.txt), mkdir /output yang sudah ada jalan normal.
+- Perbaikan (main.py saja, ENTRY tidak berubah satu byte): tulis entry.txt
+  langsung (open "w") + os.chmod 0644 + cek pasca-tulis bahwa bit
+  world-read menyala, gagal keras bila tidak. tempfile dihapus.
+- Rekaman kit: bounty ini BUKAN strict-transcripts — `makefun record`
+  menolak dengan HTTP 400 ("does not take recorded transcripts: its
+  entries upload their transcripts (a bundle or loose files)"). Rute
+  bundle berlaku; parent bundle sesi Muse ini. Kuota saat record dicoba:
+  4 dari 5 tersisa hari ini; ronde berikutnya buka setelah
+  2026-12-01T05:19:49Z (12:19:49 WIB), deadline 12:20:00Z (19:20 WIB).
+- Verifikasi gaya grader ronde 2 (1 Des ~08:40 WIB, salinan git archive
+  HEAD 2fbdc5b, chmod -R a-w, cwd /, env TZ=UTC PYTHONHASHSEED=0
+  LANG=C.UTF-8, /output kosong chmod 777, setpriv uid 65534): run 1 exit
+  0, run 2 exit 0, entry.txt mode 644 keduanya, 143 byte, sha256
+  873515b0a9dc5a96dac58624ac1f6c4a21d890cfbf8654a6bbfac6cb4bc0ca21
+  di KEDUA run (byte-identik, dan SAMA dengan hash output ronde 1 —
+  teks entri tidak berubah). Baca sebagai uid 1000 exit 0 dan sebagai
+  uid 65533 exit 0, isi benar. /output hanya berisi entry.txt.
+- Kit check ronde 2 (tanpa --transcripts): 4 passed, 1 failed
+  (transcripts_present — urusan bundle parent), 14 skipped,
+  5 at-submission; commit tertera 2fbdc5b40eba362819af4a6bb68b4614592e11c8.
+
 ## Kelemahan yang diketahui
 
 1. Proxy jenuh (semua varian 12/12) — pemilihan V6 bersandar pada rubric
